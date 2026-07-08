@@ -1,0 +1,27 @@
+services:
+  postgres:
+    image: postgres:17
+
+    container_name: dealhunter-postgres
+
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: dealhunter
+      POSTGRES_USER: dealhunter
+      POSTGRES_PASSWORD: dealhunter
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dealhunter -d dealhunter"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  postgres_data:

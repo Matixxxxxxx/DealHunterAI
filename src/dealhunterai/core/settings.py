@@ -6,10 +6,25 @@ class Settings(BaseSettings):
     app_version: str = "0.1.0"
     debug: bool = True
 
+    postgres_host: str = "localhost"
+    postgres_port: int = 5432
+    postgres_db: str = "dealhunter"
+    postgres_user: str = "dealhunter"
+    postgres_password: str = "dealhunter"
+
     model_config = SettingsConfigDict(
         env_file=".env",
         extra="ignore",
     )
+
+    @property
+    def database_url(self) -> str:
+        return (
+            f"postgresql+psycopg://"
+            f"{self.postgres_user}:{self.postgres_password}"
+            f"@{self.postgres_host}:{self.postgres_port}"
+            f"/{self.postgres_db}"
+        )
 
 
 settings = Settings()
